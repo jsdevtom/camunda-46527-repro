@@ -1,0 +1,3 @@
+spring:
+  application:
+    name: camunda-46527-repro

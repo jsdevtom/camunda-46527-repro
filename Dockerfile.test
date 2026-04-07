@@ -1,0 +1,15 @@
+FROM eclipse-temurin:21.0.10_7-jdk-alpine-3.23
+
+RUN apk add --no-cache bash git
+
+WORKDIR /workspace
+
+COPY gradle gradle
+COPY gradlew .
+COPY settings.gradle.kts .
+COPY build.gradle.kts .
+COPY src src
+
+RUN chmod +x /workspace/gradlew
+
+CMD ["./gradlew", "test", "--tests", "com.example.camunda46527repro.Camunda46527ReproApplicationTests", "--stacktrace", "--info"]
